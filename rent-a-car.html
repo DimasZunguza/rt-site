@@ -44,9 +44,9 @@ input,select{font:inherit}
 <h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 24px; font-weight: 800">Simulação de reserva</h2>
 <span style="font-size: 14px; color: #3F4350">Preço sob consulta · Período mínimo de aluguer: <strong style="color: #1C1E25">2 dias</strong></span>
 </div>
-<form id="reserva" name="reserva" method="POST" action="/obrigado.html" data-netlify="true" netlify-honeypot="empresa-website" novalidate>
-<input type="hidden" name="form-name" value="reserva">
-<p style="display:none"><label>Não preencher <input name="empresa-website"></label></p>
+<form id="reserva" name="reserva" method="POST" novalidate>
+<input type="hidden" name="_subject" value="Novo pedido de reserva — site R&amp;T">
+<p style="display:none"><label>Não preencher <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; align-items: end">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Viatura<select name="viatura" id="f-viatura" style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"><option>Toyota Land Cruiser Prado 150</option><option>Toyota Land Cruiser Prado 120</option><option>Nissan X-Trail</option><option>Toyota Hilux 3.0 D-4D</option><option>Toyota Alphard</option><option>Toyota Alphard (clássico)</option><option>Toyota HiAce</option><option>Toyota Corolla Axio</option><option>Toyota Ractis</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Local de levantamento<select name="local" id="f-local" style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"><option>Maputo — escritório</option><option>Aeroporto de Maputo</option><option>Beira</option><option>Nampula</option><option>Tete</option></select></label>
@@ -57,7 +57,7 @@ input,select{font:inherit}
 <div style="margin: 22px 0 12px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #B5371A; font-weight: 700">Os seus dados para receber a resposta</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; align-items: end">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Nome completo<input type="text" name="nome" id="f-nome" autocomplete="name" required style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Email<input type="email" name="email" id="f-email" autocomplete="email" style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Email<input type="email" name="_replyto" id="f-email" autocomplete="email" style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Telefone / WhatsApp<input type="tel" name="telefone" id="f-tel" autocomplete="tel" placeholder="+258 ..." style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Prefere a resposta por<select name="resposta_por" id="f-resp" style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"><option>Email</option><option>WhatsApp</option></select></label>
 <input type="hidden" name="dias" id="f-dias">
@@ -361,6 +361,8 @@ input,select{font:inherit}
 <style>.flt{font:inherit;font-size:14px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:999px;cursor:pointer;background:#FFFFFF;color:#1C1E25;border:1px solid #CFC8BC}.flt[aria-pressed="true"]{background:#1C1E25;color:#FFFFFF;border-color:#1C1E25}</style>
 <script>
 (function(){
+  // >>> COLE AQUI o endereço do seu formulário Formspree (ex.: https://formspree.io/f/abcdwxyz)
+  var FORM_ENDPOINT = 'https://formspree.io/f/SEU_CODIGO';
   var flts=document.querySelectorAll('.flt'), cards=document.querySelectorAll('article[data-cat]');
   flts.forEach(function(b){b.addEventListener('click',function(){
     flts.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
@@ -382,7 +384,7 @@ input,select{font:inherit}
     if(msg){erro.textContent=msg;erro.hidden=false;return}
     erro.hidden=true; document.getElementById('f-dias').value=dias;
     var btn=document.getElementById('f-btn'); btn.disabled=true; btn.textContent='A enviar...';
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
     .then(function(r){if(!r.ok)throw 0;
       document.getElementById('f-ok-t').textContent='Obrigado, '+v('f-nome')+'. O seu pedido foi enviado para a R&T.';
       document.getElementById('f-ok-r').textContent=v('f-viatura')+' · '+dias+' dias · '+fmt(ini)+' a '+fmt(fim)+' · '+v('f-local')+' · '+v('f-cond');
