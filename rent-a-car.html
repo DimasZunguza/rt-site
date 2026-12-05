@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent a Car — R&amp;T Transportation &amp; Engineering</title>
+<meta name="description" content="Aluguer de viaturas em Moçambique: SUV, 4x4, pick-ups, minivans e minibus, com ou sem condutor.">
+<link rel="icon" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#B5371A;text-decoration:none}a:hover{color:#8E2A12}
+input,select{font:inherit}
+</style>
+<style>img{max-width:100%} html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1C1E25; background: #F6F3EE; min-height: 100vh">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 5%; background: #16181E">
+<a href="index.html" style="display: flex; align-items: center"><img src="images/logo.jpg" alt="R&amp;T Transportation &amp; Engineering" style="height: 52px; width: auto; border-radius: 4px"></a>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; font-weight: 500">
+<a href="index.html" style="color: #F3F1EC; padding: 12px 14px">Início</a>
+<a href="rent-a-car.html" style="color: #F5A623; padding: 12px 14px; border-bottom: 2px solid #F5A623">Rent a Car</a>
+<a href="engenharia.html" style="color: #F3F1EC; padding: 12px 14px">Engenharia</a>
+<a href="#contactos" style="color: #F3F1EC; padding: 12px 14px">Contactos</a>
+<a href="#reservar" style="background: #C93A17; color: #FFFFFF; padding: 12px 18px; border-radius: 6px; font-weight: 600">Reservar viatura</a>
+</nav>
+</header>
+
+<section style="position: relative; background: #0E0F13; color: #FFFFFF; overflow: hidden">
+<img src="images/frota-hero.jpg" alt="Frota de viaturas ao pôr do sol" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5">
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 88px 5% 120px">
+<p style="margin: 0 0 14px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #F5A623; font-weight: 700">Rent a Car · Transporte · Gestão de frota</p>
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; max-width: 760px">Soluções integradas de mobilidade e aluguer de viaturas em Moçambique.</h1>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; max-width: 620px; color: #EDEBE6">Ligeiros, SUV, 4x4, minibus e autocarros de turismo — para missões de campo, transferes, delegações e grupos, com ou sem condutor.</p>
+</div>
+</section>
+
+<section id="reservar" style="max-width: 1280px; margin: -64px auto 0; padding: 0 5%; position: relative">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 28px; box-shadow: 0 12px 32px rgba(22,24,30,0.14)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 18px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 24px; font-weight: 800">Simulação de reserva</h2>
+<span style="font-size: 14px; color: #3F4350">Preço sob consulta · Período mínimo de aluguer: <strong style="color: #1C1E25">2 dias</strong></span>
+</div>
+<form id="reserva" name="reserva" method="POST" action="/obrigado.html" data-netlify="true" netlify-honeypot="empresa-website" novalidate>
+<input type="hidden" name="form-name" value="reserva">
+<p style="display:none"><label>Não preencher <input name="empresa-website"></label></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; align-items: end">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Viatura<select name="viatura" id="f-viatura" style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"><option>Toyota Land Cruiser Prado 150</option><option>Toyota Land Cruiser Prado 120</option><option>Nissan X-Trail</option><option>Toyota Hilux 3.0 D-4D</option><option>Toyota Alphard</option><option>Toyota Alphard (clássico)</option><option>Toyota HiAce</option><option>Toyota Corolla Axio</option><option>Toyota Ractis</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Local de levantamento<select name="local" id="f-local" style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"><option>Maputo — escritório</option><option>Aeroporto de Maputo</option><option>Beira</option><option>Nampula</option><option>Tete</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Data de levantamento<input type="date" name="levantamento" id="f-ini" required style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Data de devolução<input type="date" name="devolucao" id="f-fim" required style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Condutor<select name="condutor" id="f-cond" style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"><option>Com condutor</option><option>Sem condutor</option></select></label>
+</div>
+<div style="margin: 22px 0 12px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #B5371A; font-weight: 700">Os seus dados para receber a resposta</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; align-items: end">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Nome completo<input type="text" name="nome" id="f-nome" autocomplete="name" required style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Email<input type="email" name="email" id="f-email" autocomplete="email" style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Telefone / WhatsApp<input type="tel" name="telefone" id="f-tel" autocomplete="tel" placeholder="+258 ..." style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #3F4350">Prefere a resposta por<select name="resposta_por" id="f-resp" style="padding: 11px; border: 1px solid #CFC8BC; border-radius: 6px; color: #1C1E25; background: #FFFFFF; font: inherit"><option>Email</option><option>WhatsApp</option></select></label>
+<input type="hidden" name="dias" id="f-dias">
+<button type="submit" id="f-btn" style="background: #C93A17; color: #FFFFFF; border: 0; border-radius: 6px; padding: 14px 20px; font-size: 16px; font-weight: 600; cursor: pointer; min-height: 48px; font-family: inherit">Enviar pedido de reserva</button>
+</div>
+</form>
+<p id="f-erro" role="alert" hidden style="margin: 18px 0 0; padding: 14px 16px; border-radius: 8px; background: #FDECE6; color: #8E2A12; font-size: 15px; font-weight: 600"></p>
+<div id="f-ok" role="status" hidden style="margin-top: 18px; padding: 20px; border-radius: 10px; background: #EAF3EC; border: 1px solid #B9D8C0">
+<div style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #22663A; font-weight: 700">Pedido enviado</div>
+<div id="f-ok-t" style="font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700; margin: 6px 0"></div>
+<div id="f-ok-r" style="font-size: 15px; line-height: 1.6; color: #2F3A33"></div>
+<div id="f-ok-c" style="font-size: 15px; line-height: 1.6; color: #2F3A33; margin-top: 6px"></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 5% 24px">
+<p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #B5371A; font-weight: 700">A nossa frota</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-size: 40px; font-weight: 800">Escolha a viatura certa para a missão</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="flt" data-cat="todos" aria-pressed="true">Todas</button>
+<button type="button" class="flt" data-cat="4x4" aria-pressed="false">SUV e 4x4</button>
+<button type="button" class="flt" data-cat="pickup" aria-pressed="false">Pick-up</button>
+<button type="button" class="flt" data-cat="exec" aria-pressed="false">Executivo</button>
+<button type="button" class="flt" data-cat="grupo" aria-pressed="false">Grupos</button>
+<button type="button" class="flt" data-cat="ligeiro" aria-pressed="false">Ligeiros</button>
+
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 8px 5% 72px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
+
+<article data-cat="4x4" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E6E0D6; display: flex; flex-direction: column">
+<div style="background: #EFEAE2; height: 200px; display: flex; align-items: center; justify-content: center">
+<img src="images/prado150.jpg" alt="Toyota Land Cruiser Prado 150" style="width: 100%; height: 200px; object-fit: cover">
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; background: #C93A17; padding: 4px 8px; border-radius: 3px">4x4 Premium</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700">Toyota Land Cruiser Prado 150</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">Para executivos e missões de alta exigência, com suspensão reforçada.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #1C1E25">
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">7 lugares</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">Off-road</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">A/C</span>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #EEE8DF; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #3F4350">Preço <strong style="color: #1C1E25">sob consulta</strong></span>
+<a href="#reservar" class="sim" data-car="Toyota Land Cruiser Prado 150" style="font-weight: 600; font-size: 15px; padding: 10px 0">Simular reserva →</a>
+</div>
+</div>
+</article>
+
+<article data-cat="4x4" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E6E0D6; display: flex; flex-direction: column">
+<div style="background: #EFEAE2; height: 200px; display: flex; align-items: center; justify-content: center">
+<img src="images/prado120.jpg" alt="Toyota Land Cruiser Prado 120" style="width: 100%; height: 200px; object-fit: cover">
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; background: #C93A17; padding: 4px 8px; border-radius: 3px">4x4</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700">Toyota Land Cruiser Prado 120</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">Robusto e fiável em terrenos difíceis: missões de campo em zonas remotas, safaris e deslocações fora de estrada.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #1C1E25">
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">7 lugares</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">Off-road</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">A/C</span>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #EEE8DF; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #3F4350">Preço <strong style="color: #1C1E25">sob consulta</strong></span>
+<a href="#reservar" class="sim" data-car="Toyota Land Cruiser Prado 120" style="font-weight: 600; font-size: 15px; padding: 10px 0">Simular reserva →</a>
+</div>
+</div>
+</article>
+
+<article data-cat="4x4" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E6E0D6; display: flex; flex-direction: column">
+<div style="background: #EFEAE2; height: 200px; display: flex; align-items: center; justify-content: center">
+<img src="images/xtrail-prata.jpg" alt="Nissan X-Trail" style="width: 100%; height: 200px; object-fit: cover">
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; background: #C93A17; padding: 4px 8px; border-radius: 3px">SUV</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700">Nissan X-Trail</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">SUV com tracção integral para missões de campo e visitas técnicas.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #1C1E25">
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">5 lugares</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">4x4</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">A/C</span>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #EEE8DF; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #3F4350">Preço <strong style="color: #1C1E25">sob consulta</strong></span>
+<a href="#reservar" class="sim" data-car="Nissan X-Trail" style="font-weight: 600; font-size: 15px; padding: 10px 0">Simular reserva →</a>
+</div>
+</div>
+</article>
+
+<article data-cat="pickup" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E6E0D6; display: flex; flex-direction: column">
+<div style="background: #EFEAE2; height: 200px; display: flex; align-items: center; justify-content: center">
+<img src="images/hilux.jpg" alt="Toyota Hilux 3.0 D-4D" style="width: 100%; height: 200px; object-fit: cover">
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; background: #C93A17; padding: 4px 8px; border-radius: 3px">Pick-up 4x4</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700">Toyota Hilux 3.0 D-4D</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">Cabine dupla com canopy, barras de tejadilho e pára-choques reforçado. Ideal para logística, transporte de equipamento e missões de campo.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #1C1E25">
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">5 lugares</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">Diesel</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">A/C</span>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #EEE8DF; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #3F4350">Preço <strong style="color: #1C1E25">sob consulta</strong></span>
+<a href="#reservar" class="sim" data-car="Toyota Hilux 3.0 D-4D" style="font-weight: 600; font-size: 15px; padding: 10px 0">Simular reserva →</a>
+</div>
+</div>
+</article>
+
+<article data-cat="exec" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E6E0D6; display: flex; flex-direction: column">
+<div style="background: #EFEAE2; height: 200px; display: flex; align-items: center; justify-content: center">
+<img src="images/alphard.jpg" alt="Toyota Alphard" style="width: 100%; height: 200px; object-fit: cover">
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; background: #C93A17; padding: 4px 8px; border-radius: 3px">Minivan executiva</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700">Toyota Alphard</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">Minivan de luxo com portas laterais de correr e interior em pele clara. Para transporte VIP, delegações e eventos corporativos.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #1C1E25">
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">7 lugares</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">VIP</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">A/C</span>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #EEE8DF; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #3F4350">Preço <strong style="color: #1C1E25">sob consulta</strong></span>
+<a href="#reservar" class="sim" data-car="Toyota Alphard" style="font-weight: 600; font-size: 15px; padding: 10px 0">Simular reserva →</a>
+</div>
+</div>
+</article>
+
+<article data-cat="exec" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E6E0D6; display: flex; flex-direction: column">
+<div style="background: #EFEAE2; height: 200px; display: flex; align-items: center; justify-content: center">
+<img src="images/alphard-classico.jpg" alt="Toyota Alphard (clássico)" style="width: 100%; height: 200px; object-fit: cover">
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; background: #C93A17; padding: 4px 8px; border-radius: 3px">Minivan</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700">Toyota Alphard (clássico)</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">Minivan espaçosa e confortável, com portas de correr. Boa para famílias, equipas e transferes aeroportuários.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #1C1E25">
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">7 lugares</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">Conforto</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">A/C</span>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #EEE8DF; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #3F4350">Preço <strong style="color: #1C1E25">sob consulta</strong></span>
+<a href="#reservar" class="sim" data-car="Toyota Alphard (clássico)" style="font-weight: 600; font-size: 15px; padding: 10px 0">Simular reserva →</a>
+</div>
+</div>
+</article>
+
+<article data-cat="grupo" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E6E0D6; display: flex; flex-direction: column">
+<div style="background: #EFEAE2; height: 200px; display: flex; align-items: center; justify-content: center">
+<img src="images/hiace.jpg" alt="Toyota HiAce" style="width: 100%; height: 200px; object-fit: cover">
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; background: #C93A17; padding: 4px 8px; border-radius: 3px">Minibus</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700">Toyota HiAce</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">Alto tecto, ideal para grupos, transferes aeroportuários e excursões.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #1C1E25">
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">15 lugares</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">High roof</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">A/C</span>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #EEE8DF; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #3F4350">Preço <strong style="color: #1C1E25">sob consulta</strong></span>
+<a href="#reservar" class="sim" data-car="Toyota HiAce" style="font-weight: 600; font-size: 15px; padding: 10px 0">Simular reserva →</a>
+</div>
+</div>
+</article>
+
+<article data-cat="ligeiro" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E6E0D6; display: flex; flex-direction: column">
+<div style="background: #EFEAE2; height: 200px; display: flex; align-items: center; justify-content: center">
+<img src="images/axio.jpg" alt="Toyota Corolla Axio" style="width: 100%; height: 200px; object-fit: cover">
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; background: #C93A17; padding: 4px 8px; border-radius: 3px">Ligeiro</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700">Toyota Corolla Axio</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">Sedan económico, confortável e fácil de estacionar na cidade.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #1C1E25">
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">5 lugares</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">Urbano</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">A/C</span>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #EEE8DF; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #3F4350">Preço <strong style="color: #1C1E25">sob consulta</strong></span>
+<a href="#reservar" class="sim" data-car="Toyota Corolla Axio" style="font-weight: 600; font-size: 15px; padding: 10px 0">Simular reserva →</a>
+</div>
+</div>
+</article>
+
+<article data-cat="ligeiro" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; border: 1px solid #E6E0D6; display: flex; flex-direction: column">
+<div style="background: #EFEAE2; height: 200px; display: flex; align-items: center; justify-content: center">
+<img src="images/ractis.jpg" alt="Toyota Ractis" style="width: 100%; height: 200px; object-fit: cover">
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; background: #C93A17; padding: 4px 8px; border-radius: 3px">Ligeiro compacto</span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700">Toyota Ractis</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">Compacto, económico e prático para deslocações urbanas, com boa bagageira para o seu tamanho.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #1C1E25">
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">5 lugares</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">Económico</span>
+<span style="background: #F3EFE8; padding: 5px 9px; border-radius: 4px">A/C</span>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #EEE8DF; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 14px; color: #3F4350">Preço <strong style="color: #1C1E25">sob consulta</strong></span>
+<a href="#reservar" class="sim" data-car="Toyota Ractis" style="font-weight: 600; font-size: 15px; padding: 10px 0">Simular reserva →</a>
+</div>
+</div>
+</article>
+
+</section>
+
+<section style="background: #16181E; color: #F3F1EC; padding: 72px 5%">
+<div style="max-width: 1280px; margin: 0 auto">
+<p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #F5A623; font-weight: 700">Serviços</p>
+<h2 style="margin: 0 0 32px; font-family: Archivo, sans-serif; font-size: 40px; font-weight: 800">Mais do que aluguer</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="background: #22252E; border-radius: 12px; padding: 24px; border-top: 4px solid #E5461F"><h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-size: 20px">Aluguer de viaturas</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9CBD3">Ligeiros, SUV e 4x4 para aluguer diário, semanal ou mensal, com ou sem condutor.</p></div>
+<div style="background: #22252E; border-radius: 12px; padding: 24px; border-top: 4px solid #E5461F"><h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-size: 20px">Transporte e turismo</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9CBD3">Autocarros e minivans para transferes, excursões e transporte de grupos com conforto e segurança.</p></div>
+<div style="background: #22252E; border-radius: 12px; padding: 24px; border-top: 4px solid #E5461F"><h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-size: 20px">Gestão de frota</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9CBD3">Gestão completa da frota empresarial com rastreamento GPS, manutenção preventiva e relatórios operacionais.</p></div>
+<div style="background: #22252E; border-radius: 12px; padding: 24px; border-top: 4px solid #E5461F"><h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-size: 20px">Aluguer de equipamentos</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #C9CBD3">Equipamentos pesados para projectos industriais, mineiros e de infraestrutura.</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 5%; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 420px">
+<p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #B5371A; font-weight: 700">Cobertura nacional</p>
+<h2 style="margin: 0 0 16px; font-family: Archivo, sans-serif; font-size: 40px; font-weight: 800; line-height: 1.1">Onde a missão estiver, a viatura chega.</h2>
+<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: #3F4350">Prestamos serviços em todo o território moçambicano, com destaque para estas províncias:</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="background: #FFFFFF; border: 1px solid #E6E0D6; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px">Maputo</span>
+<span style="background: #FFFFFF; border: 1px solid #E6E0D6; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px">Gaza</span>
+<span style="background: #FFFFFF; border: 1px solid #E6E0D6; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px">Inhambane</span>
+<span style="background: #FFFFFF; border: 1px solid #E6E0D6; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px">Sofala (Beira)</span>
+<span style="background: #FFFFFF; border: 1px solid #E6E0D6; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px">Manica</span>
+<span style="background: #FFFFFF; border: 1px solid #E6E0D6; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px">Tete</span>
+<span style="background: #FFFFFF; border: 1px solid #E6E0D6; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px">Zambézia</span>
+<span style="background: #FFFFFF; border: 1px solid #E6E0D6; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px">Nampula</span>
+</div>
+<p style="margin: 32px 0 10px; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: #3F4350; font-weight: 700">Principais clientes</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; font-weight: 600">Malaria Consortium · World Explorer Travel, Lda · Moz Massai Travel · Clientes empresariais e particulares</p>
+</div>
+<div style="flex: 1 1 360px; display: flex; gap: 20px; align-items: center; justify-content: center">
+<img src="images/mapa.jpg" alt="Mapa de Moçambique" style="width: 46%; max-width: 260px; border-radius: 12px">
+<img src="images/landtrek-destaque.jpg" alt="Peugeot Landtrek branca" style="width: 54%; max-width: 340px; border-radius: 12px">
+</div>
+</section>
+
+<section id="experiencia" style="background: #FFFFFF; padding: 80px 5%">
+<div style="max-width: 1280px; margin: 0 auto">
+<p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #B5371A; font-weight: 700">Actividades realizadas</p>
+<h2 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-size: 40px; font-weight: 800">Nossa Experiência</h2>
+<p style="margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: #3F4350; max-width: 720px">Transferes, missões de campo, apoio a eventos e transporte de grupos realizados pela R&amp;T para os nossos clientes.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
+<article style="background: #FFFFFF; border: 1px solid #E6E0D6; border-radius: 12px; overflow: hidden">
+<div style="aspect-ratio: 4 / 3; background: #EFEAE2; border-bottom: 2px dashed #CFC8BC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #6B6F7B; font-size: 14px; font-weight: 600"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>Fotografia da actividade</div>
+<div style="padding: 18px 20px 20px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-size: 19px">[Título da actividade]</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">[Descrição: cliente, local, data e viaturas utilizadas]</p></div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E6E0D6; border-radius: 12px; overflow: hidden">
+<div style="aspect-ratio: 4 / 3; background: #EFEAE2; border-bottom: 2px dashed #CFC8BC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #6B6F7B; font-size: 14px; font-weight: 600"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>Fotografia da actividade</div>
+<div style="padding: 18px 20px 20px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-size: 19px">[Título da actividade]</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">[Descrição: cliente, local, data e viaturas utilizadas]</p></div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E6E0D6; border-radius: 12px; overflow: hidden">
+<div style="aspect-ratio: 4 / 3; background: #EFEAE2; border-bottom: 2px dashed #CFC8BC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #6B6F7B; font-size: 14px; font-weight: 600"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>Fotografia da actividade</div>
+<div style="padding: 18px 20px 20px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-size: 19px">[Título da actividade]</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">[Descrição: cliente, local, data e viaturas utilizadas]</p></div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E6E0D6; border-radius: 12px; overflow: hidden">
+<div style="aspect-ratio: 4 / 3; background: #EFEAE2; border-bottom: 2px dashed #CFC8BC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #6B6F7B; font-size: 14px; font-weight: 600"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>Fotografia da actividade</div>
+<div style="padding: 18px 20px 20px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-size: 19px">[Título da actividade]</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">[Descrição: cliente, local, data e viaturas utilizadas]</p></div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E6E0D6; border-radius: 12px; overflow: hidden">
+<div style="aspect-ratio: 4 / 3; background: #EFEAE2; border-bottom: 2px dashed #CFC8BC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #6B6F7B; font-size: 14px; font-weight: 600"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>Fotografia da actividade</div>
+<div style="padding: 18px 20px 20px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-size: 19px">[Título da actividade]</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">[Descrição: cliente, local, data e viaturas utilizadas]</p></div>
+</article>
+<article style="background: #FFFFFF; border: 1px solid #E6E0D6; border-radius: 12px; overflow: hidden">
+<div style="aspect-ratio: 4 / 3; background: #EFEAE2; border-bottom: 2px dashed #CFC8BC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #6B6F7B; font-size: 14px; font-weight: 600"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>Fotografia da actividade</div>
+<div style="padding: 18px 20px 20px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-size: 19px">[Título da actividade]</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4350">[Descrição: cliente, local, data e viaturas utilizadas]</p></div>
+</article>
+</div>
+</div>
+</section>
+
+<footer id="contactos" style="background: #C93A17; color: #FFFFFF; padding: 56px 5%">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center">
+<div style="flex: 1 1 420px">
+<h2 style="margin: 0 0 8px; font-family: Archivo, sans-serif; font-size: 34px; font-weight: 800">Precisa de uma viatura?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">Fale com Dimas da Cruz Zunguza, Administrador — +258 86 632 7026. Rua Alberto Cassimo, Casa n.º 60, esq. Rua Willy Waddington, Bairro da Coop, Maputo.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="tel:+258866327026" style="background: #FFFFFF; color: #8E2A12; padding: 14px 22px; border-radius: 6px; font-weight: 700">+258 86 632 7026</a>
+<a href="mailto:rttransandeng@gmail.com" style="border: 2px solid #FFFFFF; color: #FFFFFF; padding: 12px 20px; border-radius: 6px; font-weight: 600">rttransandeng@gmail.com</a>
+</div>
+</div>
+</footer>
+</div>
+<style>.flt{font:inherit;font-size:14px;font-weight:600;padding:10px 16px;min-height:44px;border-radius:999px;cursor:pointer;background:#FFFFFF;color:#1C1E25;border:1px solid #CFC8BC}.flt[aria-pressed="true"]{background:#1C1E25;color:#FFFFFF;border-color:#1C1E25}</style>
+<script>
+(function(){
+  var flts=document.querySelectorAll('.flt'), cards=document.querySelectorAll('article[data-cat]');
+  flts.forEach(function(b){b.addEventListener('click',function(){
+    flts.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var c=b.dataset.cat; cards.forEach(function(a){a.style.display=(c==='todos'||a.dataset.cat===c)?'flex':'none'});
+  })});
+  document.querySelectorAll('.sim').forEach(function(a){a.addEventListener('click',function(){document.getElementById('f-viatura').value=a.dataset.car})});
+  var f=document.getElementById('reserva'), erro=document.getElementById('f-erro'), ok=document.getElementById('f-ok');
+  function v(id){return document.getElementById(id).value.trim()}
+  function fmt(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); ok.hidden=true;
+    var ini=v('f-ini'), fim=v('f-fim'), dias=0, msg='';
+    if(ini&&fim) dias=Math.round((new Date(fim)-new Date(ini))/86400000);
+    if(!ini||!fim) msg='Indique as datas de levantamento e de devolução.';
+    else if(dias<2) msg='O período mínimo de aluguer é de 2 dias. Escolha uma data de devolução pelo menos 2 dias depois do levantamento.';
+    else if(!v('f-nome')) msg='Indique o seu nome.';
+    else if(v('f-resp')==='Email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('f-email'))) msg='Indique um email válido para receber a resposta.';
+    else if(v('f-resp')==='WhatsApp'&&v('f-tel').replace(/\D/g,'').length<9) msg='Indique um número de WhatsApp válido para receber a resposta.';
+    if(msg){erro.textContent=msg;erro.hidden=false;return}
+    erro.hidden=true; document.getElementById('f-dias').value=dias;
+    var btn=document.getElementById('f-btn'); btn.disabled=true; btn.textContent='A enviar...';
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+    .then(function(r){if(!r.ok)throw 0;
+      document.getElementById('f-ok-t').textContent='Obrigado, '+v('f-nome')+'. O seu pedido foi enviado para a R&T.';
+      document.getElementById('f-ok-r').textContent=v('f-viatura')+' · '+dias+' dias · '+fmt(ini)+' a '+fmt(fim)+' · '+v('f-local')+' · '+v('f-cond');
+      var resp=v('f-resp'); document.getElementById('f-ok-c').textContent='A nossa equipa confirma a disponibilidade e envia o preço por '+resp+' para '+(resp==='Email'?v('f-email'):v('f-tel'))+'.';
+      ok.hidden=false; f.reset();
+    }).catch(function(){erro.textContent='Não foi possível enviar agora. Tente de novo ou contacte +258 86 632 7026.';erro.hidden=false})
+    .finally(function(){btn.disabled=false;btn.textContent='Enviar pedido de reserva'});
+  });
+})();
+</script>
+</body>
+</html>
